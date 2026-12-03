@@ -1,1 +1,48 @@
-## Module configuration
+## Copy the applicable settings and provide a staged artifact for publication.
+#
+# release_name: example-release
+#
+# settings:
+#   cluster_name: app-dev # (Required) Cluster name for identification; providers are configured by the caller.
+#   namespace: app-dev # (Required) Kubernetes namespace to deploy in.
+#   create_namespace: false # (Optional) Own the namespace and its teardown. Default: false.
+#   chart: /staging/helm/charts # (Required) Absolute bundled chart path or remote chart name.
+#   chart_version: null # (Optional) Required for a remote chart, omitted for a bundled chart.
+#   chart_repository: null # (Optional) HTTPS or OCI repository URL. Default: local chart.
+#   values_files: [] # (Optional) Absolute paths to staged Helm values files. Default: [].
+#   values: [] # (Optional) Inline Helm values documents, overlaid after files. Default: [].
+#   wait_timeout: 600 # (Optional) Helm wait timeout in seconds. Default: 600.
+#   values_overrides: {} # (Optional) String overrides in Helm set-path syntax. Default: {}.
+#   namespace_labels: {} # (Optional) Labels for an app-owned namespace. Default: {}.
+#   namespace_annotations: {} # (Optional) Annotations for an app-owned namespace. Default: {}.
+#   values_root: null # (Optional) Absolute staging directory for ConfigMap and Secret files. Default: null.
+#   config_map: # (Optional) Mount staged UTF-8 files via a workload ConfigMap. Default: disabled.
+#     enabled: false # (Optional) Enable ConfigMap injection. Default: false.
+#     files_path: config # (Optional) Relative subdirectory under values_root. Default: root.
+#     mount_point: /etc/example/config # (Required when enabled) Absolute container mount path.
+#   secret_files: # (Optional) Mount an existing Secret, ESO templates, or raw files. Default: disabled.
+#     enabled: false # (Optional) Enable Secret file injection. Default: false.
+#     files_path: secret-files # (Optional) Relative directory for files/templates; do not use with an existing Secret. Default: root.
+#     mount_point: /etc/example/secrets # (Required when enabled) Absolute container mount path.
+#     existing_secret_name: null # (Optional) Existing same-namespace Kubernetes Secret. Default: null.
+#   secrets: # (Optional) Reference Kubernetes/ESO secrets without inline credentials. Default: {}.
+#     existing_secret_name: null # (Optional) Existing Secret for envFrom; mutually exclusive with ESO env injection. Default: null.
+#     secrets_path_filter: [] # (Optional) Literal key prefixes for ESO find. Default: [].
+#     external_secrets: # (Optional) Resolve remote references using the installed External Secrets Operator. Default: disabled.
+#       enabled: false # (Optional) Enable ESO integration. Default: false.
+#       inject_env: true # (Optional) Inject the synced Secret as environment variables. Default: true.
+#       store_name: null # (Required for existing stores) Name of the installed ESO store.
+#       store_kind: SecretStore # (Optional) SecretStore or ClusterSecretStore. Default: SecretStore.
+#       refresh_interval: 1h # (Optional) Refresh interval when on_change is false. Default: 1h.
+#       on_change: false # (Optional) Refresh on metadata/spec changes only. Default: false.
+#       data: [{ secret_key: password, remote_key: app-password, property: null }] # (Optional) Explicit remote key references. Default: [].
+#       find: [{ name_regexp: "^app-", tags: {} }] # (Optional) Store-dependent key/tag queries. Default: [].
+#
+# artifact:
+#   image: registry.digitalocean.com/example/app@sha256:<64-hex-digest>
+#   version: null # (Optional) Version used for workload metadata. Default: null.
+#   destroy: false # (Optional) Set only for artifact-free planning in destroy mode.
+
+## Pass optional Terraform secret-file substitutions in TF_VAR_secret_file_variables using a protected environment variable.
+# Do not add substitutions or their values to this checked-in inputs file.
+#
